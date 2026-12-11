@@ -140,8 +140,10 @@ class SpoolLowFilament(CoordinatorEntity, BinarySensorEntity):
                 (filament_weight - used_weight) / filament_weight
             ) * 100
 
-            # Sensor is ON (problem) when remaining percentage is below threshold
-            self._attr_is_on = remaining_percentage <= self._threshold
+            # The warning threshold is a "percent used" value, the same way the
+            # spoolman_spool_threshold_exceeded event reads it (sensors/spool.py):
+            # Warning 75 means "on" once 75% is used, i.e. 25% or less remaining.
+            self._attr_is_on = (100 - remaining_percentage) >= self._threshold
 
             # Add extra attributes for debugging/display
             self._attr_extra_state_attributes = {
