@@ -47,6 +47,106 @@
             "cannot_connect": "Failed to connect to Spoolman"
         }
     },
+    "device": {
+        "filaments": {
+            "name": "Filaments"
+        },
+        "location_hub": {
+            "name": "Location: {location}"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "low_filament": {
+                "name": "Low Filament"
+            }
+        },
+        "select": {
+            "location": {
+                "name": "Location"
+            }
+        },
+        "sensor": {
+            "flow_rate": {
+                "name": "Flow Rate"
+            },
+            "estimated_run_out": {
+                "name": "Estimated Run Out"
+            },
+            "location": {
+                "name": "Location"
+            },
+            "used_percentage": {
+                "name": "Used Percentage"
+            },
+            "color_hex": {
+                "name": "Color Hex"
+            },
+            "extra_field": {
+                "name": "Extra {field_name}"
+            },
+            "id": {
+                "name": "ID"
+            },
+            "filament_name": {
+                "name": "Filament Name"
+            },
+            "material": {
+                "name": "Material"
+            },
+            "vendor": {
+                "name": "Vendor"
+            },
+            "extruder_temp": {
+                "name": "Extruder Temp"
+            },
+            "bed_temp": {
+                "name": "Bed Temp"
+            },
+            "density": {
+                "name": "Density"
+            },
+            "diameter": {
+                "name": "Diameter"
+            },
+            "filament_weight": {
+                "name": "Filament Weight"
+            },
+            "article_number": {
+                "name": "Article Number"
+            },
+            "lot_number": {
+                "name": "Lot Number"
+            },
+            "comment": {
+                "name": "Comment"
+            },
+            "price": {
+                "name": "Price"
+            },
+            "spool_weight": {
+                "name": "Spool Weight"
+            },
+            "used_weight": {
+                "name": "Used Weight"
+            },
+            "used_length": {
+                "name": "Used Length"
+            },
+            "remaining_length": {
+                "name": "Remaining Length"
+            },
+            "registered": {
+                "name": "Registered"
+            },
+            "first_used": {
+                "name": "First Used"
+            },
+            "last_used": {
+                "name": "Last Used"
+            }
+        }
+    },
     "exceptions": {
         "patch_spool_failed": {
             "message": "Failed to patch spool {spool_id}: {error}"

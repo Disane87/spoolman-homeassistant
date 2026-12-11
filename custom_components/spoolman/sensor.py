@@ -58,7 +58,6 @@ class SpoolmanSensor(SpoolmanEntity, SensorEntity):
         """Initialize a description-driven Spoolman sensor."""
         super().__init__(hass, coordinator, cast("SpoolData", spool), config_entry)
         self.entity_description = description
-        self._attr_name = f"{self._spool_name} {description.name_suffix}"
         self._attr_unique_id = self._make_unique_id(description.entity_id_suffix)
         self.entity_id = self._make_entity_id("sensor", description.entity_id_suffix)
         self._attr_device_info = self._make_device_info()

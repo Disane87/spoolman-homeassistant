@@ -88,7 +88,7 @@ class SpoolLowFilament(CoordinatorEntity, BinarySensorEntity):
         # Modern naming: HA prefixes the spool device name. Legacy naming
         # doubled the spool name on HA >= 2026.10.
         self._attr_has_entity_name = True
-        self._attr_name = "Low Filament"
+        self._attr_translation_key = "low_filament"
         self._attr_device_class = BinarySensorDeviceClass.PROBLEM
         self._attr_icon = "mdi:alert-circle"
 

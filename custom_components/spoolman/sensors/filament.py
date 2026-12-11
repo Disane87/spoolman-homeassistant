@@ -54,7 +54,8 @@ class Filament(CoordinatorEntity[Any], SensorEntity):
         self._attr_unique_id = (
             f"spoolman_{self._entry.entry_id}_filament_{filament_data['id']}"
         )
-        self._attr_has_entity_name = False
+        # Entity name is the filament name; HA prefixes the "Filaments" device.
+        self._attr_has_entity_name = True
         self._attr_device_class = SensorDeviceClass.WEIGHT
         self._attr_state_class = SensorStateClass.MEASUREMENT
         self._attr_native_unit_of_measurement = UnitOfMass.GRAMS
@@ -89,7 +90,7 @@ class Filament(CoordinatorEntity[Any], SensorEntity):
         spoolman_info = self.config[SPOOLMAN_INFO_PROPERTY]
         device_info = DeviceInfo(
             identifiers={(DOMAIN, self.config[CONF_URL], location_name)},  # type: ignore
-            name=location_name,
+            translation_key="filaments",
             manufacturer="https://github.com/Donkie/Spoolman",
             model="Spoolman",
             configuration_url=self.config[CONF_URL],
@@ -100,7 +101,9 @@ class Filament(CoordinatorEntity[Any], SensorEntity):
         )
         if self._attr_device_info is None:
             self._attr_device_info = device_info
-        elif device_info_dict(self._attr_device_info).get("name") != location_name:
+        elif device_info_dict(self._attr_device_info).get("translation_key") != (
+            "filaments"
+        ):
             # Must update entry since async_write_ha_state does not update device
             if self.coordinator.config_entry is not None:
                 device = dr.async_get(self.coordinator.hass).async_get_or_create(
