@@ -1,3 +1,13 @@
+## [1.7.0](https://github.com/Disane87/spoolman-homeassistant/compare/v1.6.0...v1.7.0) (2026-12-11)
+
+### 🧹 Other
+
+* **deps:** update aioresponses requirement from >=0.7.6 to >=0.7.9 ([17f4452](https://github.com/Disane87/spoolman-homeassistant/commit/17f445242abd42c06b6e46d3af6a9cafd48d0fb2))
+
+### 🚀 Features
+
+* translatable entity and device names ([#930](https://github.com/Disane87/spoolman-homeassistant/issues/930)) ([aadb3ac](https://github.com/Disane87/spoolman-homeassistant/commit/aadb3ac0e4d6e36c85c7fc804f80f14fb692dd0c))
+
 ## [1.6.0](https://github.com/Disane87/spoolman-homeassistant/compare/v1.5.2...v1.6.0) (2026-12-11)
 
 ### 📔 Docs
