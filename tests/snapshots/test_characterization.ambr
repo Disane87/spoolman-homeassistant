@@ -5,7 +5,7 @@
       'attributes': dict({
         'device_class': 'problem',
         'friendly_name': 'Bambu Lab PLA Basic PLA Low Filament',
-        'icon': 'mdi:alert-circle',
+        'icon': 'mdi:check-circle',
         'remaining_percentage': 75.0,
         'threshold': 75,
         'total_weight': 1000,
@@ -14,7 +14,7 @@
       'device_class': <BinarySensorDeviceClass.PROBLEM: 'problem'>,
       'entity_id': 'binary_sensor.spoolman_spool_1_low_filament',
       'platform': 'spoolman',
-      'state': 'on',
+      'state': 'off',
       'unique_id': 'spoolman_01J0TESTSPOOLMAN0000000000_spool_1_low_filament',
       'unit': None,
     }),
