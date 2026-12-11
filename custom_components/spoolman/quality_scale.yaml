@@ -49,7 +49,12 @@ rules:
   entity-unique-id:
     status: done
     comment: Every entity sets _attr_unique_id. Snapshot test pins this.
-  has-entity-name: exempt
+  has-entity-name:
+    status: done
+    comment: |
+      Every entity sets has_entity_name = True. The main spool sensor uses
+      the spool device name (name = None); per-filament sensors are named
+      after the filament on the shared "Filaments" device.
   runtime-data:
     status: done
     comment: |
@@ -149,10 +154,10 @@ rules:
       (WEIGHT, DISTANCE, TEMPERATURE, TIMESTAMP); binary_sensor uses PROBLEM.
   entity-disabled-by-default: exempt
   entity-translations:
-    status: todo
+    status: done
     comment: |
-      Friendly names are still inline strings, not translation keys.
-      Tracked in docs/superpowers/plans/2026-05-10-platinum-refactor.md task 4.5.
+      Entity names come from translation_key (strings.json entity section);
+      extra-field sensors use a placeholder for the Spoolman field name.
   exception-translations:
     status: todo
     comment: |

@@ -45,7 +45,9 @@ def build_spool_display_name(spool: SpoolData) -> str:
 class SpoolmanEntity(CoordinatorEntity["SpoolManCoordinator"]):
     """Base for every Spoolman platform entity tied to a single spool."""
 
-    _attr_has_entity_name = False  # legacy entities use the long name format
+    # The spool device name is the prefix; entities only carry their own
+    # (translated) name via ``translation_key``.
+    _attr_has_entity_name = True
 
     def __init__(
         self,

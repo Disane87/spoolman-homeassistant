@@ -48,6 +48,106 @@
             "cannot_connect": "Verbinden met Spoolman mislukt"
         }
     },
+    "device": {
+        "filaments": {
+            "name": "Filament"
+        },
+        "location_hub": {
+            "name": "Locatie: {location}"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "low_filament": {
+                "name": "Filament bijna op"
+            }
+        },
+        "select": {
+            "location": {
+                "name": "Locatie"
+            }
+        },
+        "sensor": {
+            "flow_rate": {
+                "name": "Doorstroomsnelheid"
+            },
+            "estimated_run_out": {
+                "name": "Verwacht op"
+            },
+            "location": {
+                "name": "Locatie"
+            },
+            "used_percentage": {
+                "name": "Gebruikt (%)"
+            },
+            "color_hex": {
+                "name": "Kleurcode"
+            },
+            "extra_field": {
+                "name": "Extra {field_name}"
+            },
+            "id": {
+                "name": "ID"
+            },
+            "filament_name": {
+                "name": "Filamentnaam"
+            },
+            "material": {
+                "name": "Materiaal"
+            },
+            "vendor": {
+                "name": "Fabrikant"
+            },
+            "extruder_temp": {
+                "name": "Extrudertemperatuur"
+            },
+            "bed_temp": {
+                "name": "Bedtemperatuur"
+            },
+            "density": {
+                "name": "Dichtheid"
+            },
+            "diameter": {
+                "name": "Diameter"
+            },
+            "filament_weight": {
+                "name": "Filamentgewicht"
+            },
+            "article_number": {
+                "name": "Artikelnummer"
+            },
+            "lot_number": {
+                "name": "Lotnummer"
+            },
+            "comment": {
+                "name": "Opmerking"
+            },
+            "price": {
+                "name": "Prijs"
+            },
+            "spool_weight": {
+                "name": "Spoelgewicht"
+            },
+            "used_weight": {
+                "name": "Gebruikt gewicht"
+            },
+            "used_length": {
+                "name": "Gebruikte lengte"
+            },
+            "remaining_length": {
+                "name": "Resterende lengte"
+            },
+            "registered": {
+                "name": "Geregistreerd"
+            },
+            "first_used": {
+                "name": "Eerst gebruikt"
+            },
+            "last_used": {
+                "name": "Laatst gebruikt"
+            }
+        }
+    },
     "exceptions": {
         "patch_spool_failed": {
             "message": "Bijwerken van spoel {spool_id} mislukt: {error}"

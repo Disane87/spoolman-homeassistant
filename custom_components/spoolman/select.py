@@ -136,7 +136,7 @@ class SpoolLocationSelect(CoordinatorEntity[Any], SelectEntity):
         # Modern naming: HA prefixes the spool device name. Legacy naming
         # doubled the spool name on HA >= 2026.10.
         self._attr_has_entity_name = True
-        self._attr_name = "Location"
+        self._attr_translation_key = "location"
         self._attr_icon = ICON
         self._attr_available = True
 

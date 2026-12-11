@@ -62,7 +62,9 @@ class Spool(CoordinatorEntity[Any], SensorEntity):
         self._attr_unique_id = (
             f"spoolman_{self._entry.entry_id}_spool_{spool_data['id']}"
         )
-        self._attr_has_entity_name = False
+        # Main entity of the spool device: its name is the device name.
+        self._attr_has_entity_name = True
+        self._attr_name = None
         self._attr_device_class = SensorDeviceClass.WEIGHT
         self._attr_state_class = SensorStateClass.MEASUREMENT
         self._attr_native_unit_of_measurement = UnitOfMass.GRAMS
@@ -108,7 +110,8 @@ class Spool(CoordinatorEntity[Any], SensorEntity):
             identifiers={
                 (DOMAIN, self.config[CONF_URL], f"location_{location_name}")  # type: ignore[arg-type]
             },
-            name=f"Location: {location_name}",
+            translation_key="location_hub",
+            translation_placeholders={"location": location_name},
             manufacturer="https://github.com/Donkie/Spoolman",
             model="Spoolman Location Hub",
             configuration_url=self.config[CONF_URL],
@@ -165,7 +168,7 @@ class Spool(CoordinatorEntity[Any], SensorEntity):
                 )
 
         self._attr_device_info = spool_device_info
-        self._attr_name = spool_name  # Use full name for now to avoid confusion
+        self._spool_name = spool_name  # used in log messages
 
     @callback
     def _handle_coordinator_update(self) -> None:
@@ -243,7 +246,7 @@ class Spool(CoordinatorEntity[Any], SensorEntity):
                 _LOGGER.debug(
                     "SpoolManCoordinator.check_for_threshold: '%s' already handled for spool '%s' in '%s' with '%s'",
                     threshold_name,
-                    self._attr_name,
+                    self._spool_name,
                     self._spool.get("location", "Unknown"),
                     used_percentage,
                 )
@@ -253,7 +256,7 @@ class Spool(CoordinatorEntity[Any], SensorEntity):
                 _LOGGER.debug(
                     "SpoolManCoordinator.check_for_threshold: '%s' reached for spool '%s' in '%s' with '%s'",
                     threshold_name,
-                    self._attr_name,
+                    self._spool_name,
                     self._spool.get("location", "Unknown"),
                     used_percentage,
                 )
