@@ -245,7 +245,7 @@ def _build_color_svg_data_uri(colors: list[str], direction: str) -> str:
         step = size / len(colors)
         for i, color in enumerate(colors):
             if direction == "coaxial":
-                x, y, w, h = i * step, 0, step, size
+                x, y, w, h = i * step, 0.0, step, float(size)
             else:
                 x, y, w, h = 0, i * step, size, step
             rects.append(
