@@ -11,6 +11,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import generate_entity_id
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import dt as dt_util
 
 from ..const import CONF_URL, DOMAIN
 
@@ -145,7 +146,7 @@ class SpoolEstimatedRunOut(CoordinatorEntity[Any], SensorEntity):
     @property  # type: ignore[misc]
     def state(self) -> str | None:
         """Return the estimated run out timestamp as ISO string, or None."""
-        from datetime import datetime, timedelta
+        from datetime import timedelta
 
         remaining_weight = self._spool.get("remaining_weight", 0)
 
@@ -166,7 +167,10 @@ class SpoolEstimatedRunOut(CoordinatorEntity[Any], SensorEntity):
         # Calculate estimated run out time
         if flow_rate > 0 and remaining_weight > 0:
             hours_remaining = remaining_weight / flow_rate
-            estimated_runout = datetime.now() + timedelta(hours=hours_remaining)
+            # Timestamp sensors need a timezone-aware value; a naive local time
+            # breaks template math (as_datetime(...) - now()) and is read in
+            # whatever timezone the browser happens to be in.
+            estimated_runout = dt_util.now() + timedelta(hours=hours_remaining)
             return estimated_runout.isoformat()
 
         # Return None if we can't calculate (no flow rate or no material left)
