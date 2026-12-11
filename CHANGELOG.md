@@ -1,3 +1,17 @@
+## [1.5.2](https://github.com/Disane87/spoolman-homeassistant/compare/v1.5.1...v1.5.2) (2026-12-11)
+
+### 🧹 Other
+
+* **deps:** update dependency ruff to v0.17.7 ([0c35363](https://github.com/Disane87/spoolman-homeassistant/commit/0c353630fa69d5af6b678f5adf5d1e1e19946933))
+* **deps:** update dependency ruff to v0.17.7 ([#924](https://github.com/Disane87/spoolman-homeassistant/issues/924)) ([b4eb7fe](https://github.com/Disane87/spoolman-homeassistant/commit/b4eb7fe2a150edbbb4b708f71649eb8b34cdacf7))
+
+### 🛠️ Fixes
+
+* embed entity pictures as inline SVG instead of writing them to www ([cbe1e33](https://github.com/Disane87/spoolman-homeassistant/commit/cbe1e33bee1c0eade0fefdac68c8cee68a3c4a99))
+* make estimated run out timestamp timezone-aware ([550d608](https://github.com/Disane87/spoolman-homeassistant/commit/550d608df779766ea0aff815159db0e21c27425e))
+* read low filament warning threshold as percent used ([#920](https://github.com/Disane87/spoolman-homeassistant/issues/920)) ([7bdeba0](https://github.com/Disane87/spoolman-homeassistant/commit/7bdeba072c125cc83e00e01b91c6c33122202ce1))
+* satisfy mypy float types in SVG swatch builder ([323d65b](https://github.com/Disane87/spoolman-homeassistant/commit/323d65ba260099de4768b9573762a477a39a1c1f))
+
 ## [1.5.1](https://github.com/Disane87/spoolman-homeassistant/compare/v1.5.0...v1.5.1) (2026-11-25)
 
 ### 🦊 CI/CD
