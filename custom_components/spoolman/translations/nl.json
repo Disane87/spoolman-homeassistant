@@ -1,0 +1,89 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Spoolman",
+                "description": "Verbind Home Assistant met je Spoolman-installatie.",
+                "data": {
+                    "spoolman_url": "Spoolman-URL (inclusief protocol)",
+                    "update-interval": "Update-interval (minuten)",
+                    "show_archived": "Gearchiveerde spoelen tonen",
+                    "create_areas": "Home Assistant-ruimtes aanmaken op basis van Spoolman-locaties",
+                    "notification_threshold_info": "Drempel voor info (%)",
+                    "notification_threshold_warning": "Drempel voor waarschuwing (%)",
+                    "notification_threshold_critical": "Drempel voor kritiek (%)",
+                    "klipper_url": "Klipper-URL (verouderd)",
+                    "klipper_url_desc": "Optionele Moonraker/Klipper-URL — verouderd, gebruik de ingebouwde Spoolman-integratie van Moonraker"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Verbinden met Spoolman mislukt",
+            "invalid_url": "Ongeldige URL-notatie",
+            "klipper_cannot_connect": "Verbinden met Klipper/Moonraker mislukt",
+            "already_configured": "Apparaat is al geconfigureerd"
+        },
+        "abort": {
+            "already_configured": "Deze Spoolman-installatie is al geconfigureerd"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Spoolman-opties",
+                "data": {
+                    "spoolman_url": "Spoolman-URL (inclusief protocol)",
+                    "update-interval": "Update-interval (minuten)",
+                    "show_archived": "Gearchiveerde spoelen tonen",
+                    "create_areas": "Home Assistant-ruimtes aanmaken op basis van Spoolman-locaties",
+                    "notification_threshold_info": "Drempel voor info (%)",
+                    "notification_threshold_warning": "Drempel voor waarschuwing (%)",
+                    "notification_threshold_critical": "Drempel voor kritiek (%)",
+                    "klipper_url": "Klipper-URL (verouderd)",
+                    "klipper_url_desc": "Optionele Moonraker/Klipper-URL — verouderd"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Verbinden met Spoolman mislukt"
+        }
+    },
+    "exceptions": {
+        "patch_spool_failed": {
+            "message": "Bijwerken van spoel {spool_id} mislukt: {error}"
+        },
+        "use_spool_filament_failed": {
+            "message": "Filamentverbruik van spoel {spool_id} vastleggen mislukt: {error}"
+        }
+    },
+    "services": {
+        "patch_spool": {
+            "name": "Spoel bijwerken",
+            "description": "Werk een of meer velden van een Spoolman-spoel bij.",
+            "fields": {
+                "id": {
+                    "name": "Spoel-ID",
+                    "description": "Numerieke ID van de spoel in Spoolman."
+                }
+            }
+        },
+        "use_spool_filament": {
+            "name": "Filament gebruiken",
+            "description": "Leg filamentverbruik vast op een Spoolman-spoel.",
+            "fields": {
+                "id": {
+                    "name": "Spoel-ID",
+                    "description": "Numerieke ID van de spoel in Spoolman."
+                },
+                "use_length": {
+                    "name": "Gebruikte lengte (mm)",
+                    "description": "Lengte van het verbruikte filament, in millimeter."
+                },
+                "use_weight": {
+                    "name": "Gebruikt gewicht (g)",
+                    "description": "Gewicht van het verbruikte filament, in gram."
+                }
+            }
+        }
+    }
+}
