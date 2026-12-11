@@ -1,3 +1,22 @@
+## [1.6.0](https://github.com/Disane87/spoolman-homeassistant/compare/v1.5.2...v1.6.0) (2026-12-11)
+
+### 📔 Docs
+
+* remove outdated 1.2 upgrade notice from README ([ed6ffa0](https://github.com/Disane87/spoolman-homeassistant/commit/ed6ffa03b554636d916fa73b4313fead0dc9b9c2))
+
+### 🦊 CI/CD
+
+* credit commit author when the owner opened the PR ([519296a](https://github.com/Disane87/spoolman-homeassistant/commit/519296a9e997341b635e5e7a88d2abef51e4a842))
+* credit PR authors in release notes automatically ([6b9ed89](https://github.com/Disane87/spoolman-homeassistant/commit/6b9ed89636bbf42ec02b959c500f3df837b3e465))
+
+### 🚀 Features
+
+* add Dutch (nl) translation ([8d6205e](https://github.com/Disane87/spoolman-homeassistant/commit/8d6205eead177f798dbd2b01491b95ece04a5709)), closes [#923](https://github.com/Disane87/spoolman-homeassistant/issues/923), references [#923](https://github.com/Disane87/spoolman-homeassistant/issues/923)
+
+### 🛠️ Fixes
+
+* show empty Spoolman locations stored in dashboard_groups ([#854](https://github.com/Disane87/spoolman-homeassistant/issues/854)) ([64d7907](https://github.com/Disane87/spoolman-homeassistant/commit/64d79071cc23d9270c4c4460051e5536ee8e9fe7)), closes [#922](https://github.com/Disane87/spoolman-homeassistant/issues/922)
+
 ## [1.5.2](https://github.com/Disane87/spoolman-homeassistant/compare/v1.5.1...v1.5.2) (2026-12-11)
 
 ### 🧹 Other
