@@ -50,13 +50,18 @@ jobs:
             // Map each commit to the PR it was merged with and that PR's author.
             // Bots and the repo owner are not credited.
             const shaToPr = new Map();
-            const prs = new Map(); // number -> login
+            const prs = new Map(); // "number:login" -> login
             for (const c of cmp.commits) {
               const { data: assoc } = await github.rest.repos.listPullRequestsAssociatedWithCommit({ owner, repo, commit_sha: c.sha });
               const pr = assoc.find(p => p.merged_at && p.base.ref === release.target_commitish) || assoc.find(p => p.merged_at);
-              if (!pr || pr.user.type === 'Bot' || pr.user.login === owner) continue;
-              shaToPr.set(c.sha.slice(0, 7), pr);
-              prs.set(pr.number, pr.user.login);
+              if (!pr) continue;
+              // Credit the PR author; for PRs the owner opened on someone's
+              // behalf (e.g. a translation from an issue), the commit author.
+              const external = u => u && u.type !== 'Bot' && u.login !== owner;
+              const user = external(pr.user) ? pr.user : external(c.author) ? c.author : null;
+              if (!user) continue;
+              shaToPr.set(c.sha.slice(0, 7), { number: pr.number, login: user.login });
+              prs.set(`${pr.number}:${user.login}`, user.login);
             }
             if (!prs.size) {
               console.log('No external contributors in this release');
@@ -67,14 +72,14 @@ jobs:
             body = body.split('\n').map(line => {
               const m = line.match(/^\* .*\[([0-9a-f]{7})\]\(/);
               const pr = m && shaToPr.get(m[1]);
-              return pr && !line.includes(`@${pr.user.login}`) ? `${line} by @${pr.user.login} in #${pr.number}` : line;
+              return pr && !line.includes(`@${pr.login}`) ? `${line} by @${pr.login} in #${pr.number}` : line;
             }).join('\n');
 
             // First-time = never mentioned in an earlier release
             const logins = [...new Set(prs.values())];
             const credit = logins.map(login => {
               const first = !older.some(r => (r.body || '').includes(`@${login}`));
-              const nums = [...prs].filter(([, l]) => l === login).map(([n]) => `#${n}`).join(', ');
+              const nums = [...prs].filter(([, l]) => l === login).map(([k]) => `#${k.split(':')[0]}`).join(', ');
               return `* [@${login}](https://github.com/${login}) (${nums})${first ? ' 🎉 _First contribution!_' : ''}`;
             });
 

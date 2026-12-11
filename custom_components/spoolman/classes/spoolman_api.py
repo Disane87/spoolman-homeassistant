@@ -120,23 +120,39 @@ class SpoolmanAPI:
         those cases.
         """
         _LOGGER.debug("SpoolmanAPI: get_setting_locations")
-        url = f"{self.base_url}/setting/locations"
+        parsed = await self._get_setting_value("locations")
+        locations = (
+            [str(loc) for loc in parsed if loc] if isinstance(parsed, list) else []
+        )
+
+        # Newer Spoolman (seen on 0.27) keeps the Locations page order, empty
+        # locations included, in ``dashboard_groups["location"]`` and leaves
+        # ``locations`` unset (#854). Optional: older servers lack it.
+        try:
+            groups = await self._get_setting_value("dashboard_groups")
+        except Exception as exception:
+            _LOGGER.debug("SpoolmanAPI: no dashboard_groups setting: %s", exception)
+            groups = None
+        if isinstance(groups, dict) and isinstance(groups.get("location"), list):
+            locations += [str(loc) for loc in groups["location"] if loc]
+        return locations
+
+    async def _get_setting_value(self, key: str) -> Any:
+        """Return the JSON-decoded ``value`` of a Spoolman setting, or None."""
+        url = f"{self.base_url}/setting/{key}"
         session = await self._get_session()
         async with session.get(url) as response:
             response.raise_for_status()
             payload: dict[str, Any] = await response.json()
-            _LOGGER.debug("SpoolmanAPI: get_setting_locations response %s", payload)
-            raw = payload.get("value")
-            if not raw:
-                return []
-            try:
-                parsed = json.loads(raw) if isinstance(raw, str) else raw
-            except (ValueError, TypeError):
-                _LOGGER.debug("SpoolmanAPI: could not parse locations value %r", raw)
-                return []
-            if not isinstance(parsed, list):
-                return []
-            return [str(loc) for loc in parsed if loc]
+        _LOGGER.debug("SpoolmanAPI: setting %s response %s", key, payload)
+        raw = payload.get("value")
+        if not raw:
+            return None
+        try:
+            return json.loads(raw) if isinstance(raw, str) else raw
+        except (ValueError, TypeError):
+            _LOGGER.debug("SpoolmanAPI: could not parse setting %s value %r", key, raw)
+            return None
 
     async def get_extra_fields(self, entity_type: str) -> dict[str, dict[str, Any]]:
         """Return extra-field metadata for the given entity type (e.g. ``spool``).

@@ -99,6 +99,26 @@ async def test_get_setting_locations_parses_json_value(hass: HomeAssistant) -> N
         assert await api.get_setting_locations() == ["Ordered", "External Spool Holder"]
 
 
+async def test_get_setting_locations_reads_dashboard_groups(
+    hass: HomeAssistant,
+) -> None:
+    """#854: Spoolman 0.27 keeps the Locations page in dashboard_groups."""
+    with aioresponses() as m:
+        m.get(
+            re.compile(rf"{re.escape(MOCK_URL)}api/v1/setting/locations"),
+            payload={"value": "[]", "is_set": False, "type": "array"},
+        )
+        m.get(
+            re.compile(rf"{re.escape(MOCK_URL)}api/v1/setting/dashboard_groups"),
+            payload={
+                "value": '{"location": ["Regal", "U1 Kopf 1"], "extra.card_uids": ["x"]}',
+                "is_set": True,
+            },
+        )
+        api = SpoolmanAPI(MOCK_URL, session=async_get_clientsession(hass))
+        assert await api.get_setting_locations() == ["Regal", "U1 Kopf 1"]
+
+
 @pytest.mark.parametrize(
     "payload",
     [
