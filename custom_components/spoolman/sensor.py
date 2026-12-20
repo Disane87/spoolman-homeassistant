@@ -15,6 +15,7 @@ from .const import (
     DOMAIN,
 )
 from .entity import SpoolmanEntity
+from .helpers.state_length import cap_state_length
 from .models import SpoolData
 from .sensor_descriptions import (
     SENSOR_DESCRIPTIONS,
@@ -65,7 +66,7 @@ class SpoolmanSensor(SpoolmanEntity, SensorEntity):
     @property
     def native_value(self) -> Any:
         """Return the value extracted from the spool dict by ``value_fn``."""
-        return self.entity_description.value_fn(self._spool)
+        return cap_state_length(self.entity_description.value_fn(self._spool))
 
     @property  # type: ignore[misc]
     def state(self) -> Any:
