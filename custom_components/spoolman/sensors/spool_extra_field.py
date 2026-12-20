@@ -17,6 +17,7 @@ from homeassistant.helpers.entity import generate_entity_id
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from ..const import CONF_URL, DOMAIN
+from ..helpers.state_length import cap_state_length
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -143,9 +144,9 @@ class SpoolExtraField(CoordinatorEntity[Any], SensorEntity):
         if isinstance(value, dict | list):
             import json
 
-            return json.dumps(value)
+            return cap_state_length(json.dumps(value))
 
-        return value
+        return cap_state_length(value)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
