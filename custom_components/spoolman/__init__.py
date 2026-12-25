@@ -250,8 +250,18 @@ async def _async_cleanup_orphaned_spool_devices(
     # Build a set of currently existing spool IDs
     current_spool_ids = {str(spool.get("id")) for spool in spools}
 
+    current_url = entry.data[CONF_URL]
+
     removed_count = 0
     for device in devices:
+        # Devices of a previous Spoolman address (the URL is part of the
+        # identifier) are never updated again, whether spool or filament device.
+        if _is_device_from_other_url(device, current_url):
+            _LOGGER.info(f"Removing device of a previous Spoolman URL: {device.name}")
+            device_reg.async_remove_device(device.id)
+            removed_count += 1
+            continue
+
         # Check if this is a spool device (identifiers contain "spool_")
         for identifier in device.identifiers:
             if len(identifier) >= 3 and isinstance(identifier[2], str):
@@ -272,6 +282,23 @@ async def _async_cleanup_orphaned_spool_devices(
         _LOGGER.info(
             f"Cleanup complete: Removed {removed_count} orphaned spool device(s)"
         )
+
+
+def _is_device_from_other_url(device: dr.DeviceEntry, current_url: str) -> bool:
+    """Return True if the device only belongs to a Spoolman URL other than current_url."""
+    urls = {
+        identifier[1]
+        for identifier in device.identifiers
+        if identifier[0] == DOMAIN and len(identifier) >= 3
+    }
+    return bool(urls) and current_url not in urls
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant, entry: SpoolmanConfigEntry, device: dr.DeviceEntry
+) -> bool:
+    """Allow deleting a device that belongs to a previous Spoolman address."""
+    return _is_device_from_other_url(device, entry.data[CONF_URL])
 
 
 async def _async_cleanup_extra_field_entities(
