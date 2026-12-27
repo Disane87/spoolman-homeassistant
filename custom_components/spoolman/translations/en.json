@@ -12,6 +12,7 @@
                     "notification_threshold_info": "Info threshold (%)",
                     "notification_threshold_warning": "Warning threshold (%)",
                     "notification_threshold_critical": "Critical threshold (%)",
+                    "klipper_power_entity": "Printer power entity (optional, pauses Klipper polling until on for 60 seconds)",
                     "klipper_url": "Klipper URL (deprecated)",
                     "klipper_url_desc": "Optional Moonraker/Klipper URL — deprecated, use Moonraker's native Spoolman integration"
                 }
@@ -39,6 +40,7 @@
                     "notification_threshold_info": "Info threshold (%)",
                     "notification_threshold_warning": "Warning threshold (%)",
                     "notification_threshold_critical": "Critical threshold (%)",
+                    "klipper_power_entity": "Printer power entity (optional, pauses Klipper polling until on for 60 seconds)",
                     "klipper_url": "Klipper URL (deprecated)",
                     "klipper_url_desc": "Optional Moonraker/Klipper URL — deprecated"
                 }

@@ -31,6 +31,8 @@ Hey there! 👋 This integration brings [Spoolman](https://github.com/Donkie/Spo
 >
 > The built-in **Klipper Integration** of this component (`klipper_url` setting, `klipper_active_spool` attribute, Moonraker active-spool tracking) is **deprecated** and will be **removed in an upcoming release**.
 >
+> If you still use this feature, you can select a **Printer power entity** in the integration options. Choose a switch, binary sensor or input boolean that is on when your printer has power. Spoolman keeps updating inventory while the printer is off. Klipper polling resumes on the first scheduled refresh after one minute of continuous power. Missing, unknown or unavailable states preserve the last polling decision (initially paused). Leave the field empty for the original behavior. The connection check when saving settings still requires Klipper to be reachable.
+>
 > **Why?** This integration is meant to be a clean **bridge between Spoolman and Home Assistant** — Klipper/Moonraker integration is out of scope. Spoolman has had native Moonraker integration since 2023 ([Donkie/Spoolman#52](https://github.com/Donkie/Spoolman/issues/52), [docs](https://github.com/Donkie/Spoolman/blob/master/docs/integrations.md)) and Moonraker exposes the active spool through the [`spoolman` component](https://moonraker.readthedocs.io/en/latest/configuration/#spoolman) directly. There is no reason for this HA integration to ship its own Klipper client.
 >
 > **What you should do:**

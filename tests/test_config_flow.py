@@ -11,6 +11,7 @@ from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.spoolman.const import (
+    CONF_KLIPPER_POWER_ENTITY,
     CONF_NOTIFICATION_THRESHOLD_CRITICAL,
     CONF_NOTIFICATION_THRESHOLD_INFO,
     CONF_NOTIFICATION_THRESHOLD_WARNING,
@@ -122,10 +123,17 @@ async def test_user_flow_klipper_url_validated(
         DOMAIN, context={"source": SOURCE_USER}
     )
     result2 = await hass.config_entries.flow.async_configure(
-        result["flow_id"], _user_payload({KLIPPER_URL: klipper_url.rstrip("/")})
+        result["flow_id"],
+        _user_payload(
+            {
+                KLIPPER_URL: klipper_url.rstrip("/"),
+                CONF_KLIPPER_POWER_ENTITY: "switch.printer",
+            }
+        ),
     )
 
     assert result2["type"] is FlowResultType.CREATE_ENTRY
+    assert result2["data"][CONF_KLIPPER_POWER_ENTITY] == "switch.printer"
 
 
 async def test_user_flow_klipper_unreachable(
