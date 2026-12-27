@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import re
+from datetime import timedelta
 from typing import Any
+from unittest.mock import AsyncMock, patch
 
 from aioresponses import aioresponses
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.spoolman.const import CONF_KLIPPER_POWER_ENTITY, KLIPPER_URL
 from custom_components.spoolman.coordinator import SpoolManCoordinator
 
 from .const import MOCK_URL
@@ -252,3 +255,52 @@ async def test_total_remaining_weight_calculated(
     assert by_id[11]["total_remaining_weight"] == 1000
     # Filament 12 only on archived spool 3 — should be 0:
     assert by_id[12]["total_remaining_weight"] == 0
+
+
+async def test_klipper_power_gate(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_spoolman_api: aioresponses,
+) -> None:
+    """Pause only the printer request, then resume after the boot interval."""
+    entity_id = "switch.printer"
+    config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        config_entry,
+        data={
+            **config_entry.data,
+            KLIPPER_URL: "http://klipper.test/",
+            CONF_KLIPPER_POWER_ENTITY: entity_id,
+        },
+    )
+    coord = SpoolManCoordinator(hass, config_entry)
+    assert coord._can_poll_klipper(None)
+    with patch(
+        "custom_components.spoolman.coordinator.KlipperAPI.get_active_spool_id",
+        new_callable=AsyncMock,
+        return_value=1,
+    ) as active:
+        await coord.async_refresh()
+        active.assert_not_awaited()
+        for state in ("off", "unavailable", "unknown", "on"):
+            hass.states.async_set(entity_id, state)
+            await coord.async_refresh()
+            assert coord.last_update_success
+            assert coord.data["filaments"]
+            assert not any(s["klipper_active_spool"] for s in coord.data["spools"])
+            active.assert_not_awaited()
+
+        power = hass.states.get(entity_id)
+        assert power is not None
+        with patch("custom_components.spoolman.coordinator.datetime") as clock:
+            clock.now.return_value = power.last_changed + timedelta(seconds=60)
+            await coord.async_refresh()
+        active.assert_awaited_once()
+        assert [s["id"] for s in coord.data["spools"] if s["klipper_active_spool"]] == [1]
+        hass.states.async_set(entity_id, "unavailable")
+        await coord.async_refresh()
+        assert active.await_count == 2
+        hass.states.async_set(entity_id, "off")
+        await coord.async_refresh()
+        assert active.await_count == 2
+        assert not any(s["klipper_active_spool"] for s in coord.data["spools"])

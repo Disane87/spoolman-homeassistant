@@ -7,8 +7,11 @@ try:  # HA >= 2026.10 validates with probatio (voluptuous-compatible API)
 except ImportError:  # older HA
     import voluptuous as vol  # type: ignore[no-redef]
 import homeassistant.helpers.config_validation as cv
+from homeassistant.helpers.selector import EntitySelector, EntitySelectorConfig
+
 from .const import (
     CONF_CREATE_AREAS,
+    CONF_KLIPPER_POWER_ENTITY,
     CONF_NOTIFICATION_THRESHOLD_CRITICAL,
     CONF_NOTIFICATION_THRESHOLD_INFO,
     CONF_NOTIFICATION_THRESHOLD_WARNING,
@@ -107,6 +110,18 @@ class SchemaHelper:
                     msg=KLIPPER_URL_DESC,
                     default=get_default_value(KLIPPER_URL, ""),
                 ): str,
+                vol.Optional(
+                    CONF_KLIPPER_POWER_ENTITY,
+                    description={
+                        "suggested_value": get_default_value(
+                            CONF_KLIPPER_POWER_ENTITY, None
+                        )
+                    },
+                ): EntitySelector(
+                    EntitySelectorConfig(
+                        domain=["switch", "binary_sensor", "input_boolean"]
+                    )
+                ),
                 vol.Optional(
                     CONF_UPDATE_INTERVAL,
                     default=get_default_value(CONF_UPDATE_INTERVAL, 15),

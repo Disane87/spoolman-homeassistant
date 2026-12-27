@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant.config_entries import ConfigEntry
@@ -17,6 +17,7 @@ from .classes.klipper_api import KlipperAPI
 from .classes.spoolman_api import SpoolmanAPI
 
 from .const import (
+    CONF_KLIPPER_POWER_ENTITY,
     CONF_SHOW_ARCHIVED,
     CONF_UPDATE_INTERVAL,
     CONF_URL,
@@ -75,6 +76,7 @@ class SpoolManCoordinator(DataUpdateCoordinator["CoordinatorData"]):
             update_interval=timedelta(minutes=update_interval),
         )
         self.hass = hass
+        self._klipper_ready = False
         self.config_entry = entry
         self.spoolman_api = SpoolmanAPI(url, session=async_get_clientsession(hass))
 
@@ -84,6 +86,19 @@ class SpoolManCoordinator(DataUpdateCoordinator["CoordinatorData"]):
             "coordinator": self,
             "klipper_active_spool": None,
         }
+
+    def _can_poll_klipper(self, entity_id: str | None) -> bool:
+        """Keep the last decision during outages, starting paused if configured."""
+        if not entity_id:
+            return True
+
+        power = self.hass.states.get(entity_id)
+        if power is not None and power.state in ("on", "off"):
+            self._klipper_ready = (
+                power.state == "on"
+                and datetime.now(UTC) - power.last_changed >= timedelta(minutes=1)
+            )
+        return self._klipper_ready
 
     async def _async_update_data(self) -> CoordinatorData:
         """Fetch the latest spool / filament data from Spoolman."""
@@ -168,9 +183,11 @@ class SpoolManCoordinator(DataUpdateCoordinator["CoordinatorData"]):
         for spool in spools:
             spool["klipper_active_spool"] = False
 
-        try:  # pragma: no cover — Klipper path is deprecated and not exercised in tests
+        try:
             klipper_url = config.get(KLIPPER_URL, "")
-            if klipper_url is not None and klipper_url != "":
+            if klipper_url and self._can_poll_klipper(
+                config.get(CONF_KLIPPER_POWER_ENTITY)
+            ):
                 klipper_active_spool: int | None = await KlipperAPI(
                     klipper_url, session=async_get_clientsession(self.hass)
                 ).get_active_spool_id()
